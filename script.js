@@ -371,6 +371,10 @@ function renderizarEventos() {
         }
 
         var ahora = new Date();
+
+        // Descartar eventos que ya terminaron para que no vuelvan a "Hoy"
+        if (ahora > fechaFin) return;
+
         var estaEnVivo = (ahora >= fechaInicio && ahora <= fechaFin);
         var fechaTs = fechaObj.getTime();
         var esHoy = (fechaTs === hoyTs);
