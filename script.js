@@ -384,8 +384,14 @@ function renderizarEventos() {
             esHoy = true;
         }
 
+        // Detectar si el evento está marcado en la columna A (ID / Destacado)
+        var valorDestacado = (ev.ID || '').toString().trim().toLowerCase();
+        var esDestacado = (valorDestacado !== '' && valorDestacado !== '0' && valorDestacado !== 'no');
+
+        // Filtros del menú superior
         if (filtroCanalActual === 'VIVO' && !estaEnVivo) return;
-        if (filtroCanalActual !== 'TODOS' && filtroCanalActual !== 'VIVO') {
+        if (filtroCanalActual === 'DESTACADOS' && !esDestacado) return;
+        if (filtroCanalActual !== 'TODOS' && filtroCanalActual !== 'VIVO' && filtroCanalActual !== 'DESTACADOS') {
             var canalNorm = limpiarClave(ev.Canal);
             if (filtroCanalActual === 'TS') {
                 var esTigo = (canalNorm.indexOf('TS') !== -1 || canalNorm.indexOf('TIGO') !== -1) && (canalNorm.indexOf('DSPORTS') === -1);
@@ -397,10 +403,6 @@ function renderizarEventos() {
                 if (canalNorm.indexOf(filtroCanalActual) === -1) return;
             }
         }
-
-        // Detectar si el evento está marcado en la columna A (ID / Destacado)
-        var valorDestacado = (ev.ID || '').toString().trim().toLowerCase();
-        var esDestacado = (valorDestacado !== '' && valorDestacado !== '0' && valorDestacado !== 'no');
 
         var badgeDestacadoHtml = esDestacado 
             ? '<span class="badge-destacado">⭐ DESTACADO</span>' 
