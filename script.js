@@ -236,6 +236,7 @@ function cargarDatos() {
                 for (var key in fila) {
                     var k = key.toLowerCase().replace(/[^a-z0-9]/g, '');
 
+                    if (k === 'id' || k === 'destacado') item.ID = fila[key];
                     if (k === 'evento' || k === 'partido' || k === 'nombre') item.Evento = fila[key];
                     if (k === 'fecha' || k === 'dia') item.Fecha = fila[key];
                     if (k === 'horainicio' || k === 'inicio' || k === 'hora') item.Hora_Inicio = limpiarHora(fila[key]);
@@ -397,6 +398,14 @@ function renderizarEventos() {
             }
         }
 
+        // Detectar si el evento está marcado en la columna A (ID / Destacado)
+        var valorDestacado = (ev.ID || '').toString().trim().toLowerCase();
+        var esDestacado = (valorDestacado !== '' && valorDestacado !== '0' && valorDestacado !== 'no');
+
+        var badgeDestacadoHtml = esDestacado 
+            ? '<span class="badge-destacado">⭐ DESTACADO</span>' 
+            : '';
+
         var urlLogoCanal = buscarLogoCanal(ev.Canal);
         var numCanalTigo = obtenerNumeroCanalTigo(ev.Canal);
         var badgeNumeroHtml = numCanalTigo ? '<span class="canal-numero">' + numCanalTigo + '</span>' : '';
@@ -421,7 +430,7 @@ function renderizarEventos() {
         var linkGoogleCal = obtenerLinkGoogleCalendar(ev.Evento, ev.Torneo, ev.Canal, fechaInicio, fechaFin);
 
         var div = document.createElement('div');
-        div.className = 'evento';
+        div.className = esDestacado ? 'evento evento-destacado' : 'evento';
 
         var botonRecordarHtml = '';
         if (!estaEnVivo) {
@@ -444,6 +453,7 @@ function renderizarEventos() {
                 badgeNumeroHtml + 
             '</div>' +
             '<div class="evento-info">' +
+                badgeDestacadoHtml +
                 '<strong>' + ev.Evento + '</strong>' +
                 '<small>' + (ev.Torneo || '') + '</small><br>' +
                 '<span class="hora-destacada">' + ev.Hora_Inicio + '</span>' +
