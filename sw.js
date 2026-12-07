@@ -1,4 +1,4 @@
-const CACHE_NAME = 'grilla-deportiva-v5';
+const CACHE_NAME = 'grilla-deportiva-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,6 @@ const ASSETS = [
   './GO.png'
 ];
 
-// Instala la nueva versión inmediatamente sin esperar a que se cierren pestañas
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
@@ -16,7 +15,6 @@ self.addEventListener('install', (event) => {
   );
 });
 
-// Elimina versiones viejas de caché (v1, v2, v3, v4) y toma el control al instante
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => {
@@ -27,11 +25,9 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Estrategia Network-First para tus archivos locales (siempre descarga lo nuevo si hay internet)
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // Dejar pasar directo el CSV de Google Sheets y librerías externas sin bloquearlos en caché estática
   if (url.origin !== location.origin) {
     return;
   }
